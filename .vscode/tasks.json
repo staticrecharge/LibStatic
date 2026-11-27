@@ -1,12 +1,18 @@
 {
-  // See https://go.microsoft.com/fwlink/?LinkId=733558
-  // for the documentation about the tasks.json format
   "version": "2.0.0",
   "tasks": [
     {
       "label": "copy",
       "type": "shell",
-      "command": "robocopy 'E:\\Documents\\Add-on Dev\\LibStatic' 'E:\\Documents\\Elder Scrolls Online\\live\\AddOns\\LibStatic' Chat.lua LibStatic.addon LibStatic.lua PairedList.lua Timer.lua changelog.readme",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "linux": {
+        "command": "rm -f \"$HOME/.local/share/Steam/steamapps/compatdata/306130/pfx/drive_c/users/steamuser/Documents/Elder Scrolls Online/live/AddOns/LibStatic\"/*.addon && install -D -m 644 -t \"$HOME/.local/share/Steam/steamapps/compatdata/306130/pfx/drive_c/users/steamuser/Documents/Elder Scrolls Online/live/AddOns/LibStatic\" LibStatic.txt LibStatic.lua Chat.lua PairedList.lua Timer.lua changelog.readme"
+      },
+      "windows": {
+        "command": "Remove-Item 'E:\\Documents\\Elder Scrolls Online\\live\\AddOns\\LibStatic\\*.addon' -ErrorAction SilentlyContinue; robocopy '${workspaceFolder}' 'E:\\Documents\\Elder Scrolls Online\\live\\AddOns\\LibStatic' LibStatic.txt LibStatic.lua Chat.lua PairedList.lua Timer.lua changelog.readme"
+      },
       "problemMatcher": [],
       "group": {
         "kind": "build",

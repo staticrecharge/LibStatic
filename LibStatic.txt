@@ -1,7 +1,7 @@
 ## Title: LibStatic
 ## Author: |cFF0000Static_Recharge|r
-## Version: 2.2.0
-## AddOnVersion: 220
+## Version: 3.0.0
+## AddOnVersion: 300
 ## APIVersion: 101051
 ## IsLibrary: true
 ## DependsOn: LibChatMessage>=120

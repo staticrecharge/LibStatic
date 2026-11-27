@@ -125,16 +125,13 @@ end
 PairedList:UpdateData(Choices, Values)
 Inputs:				Choices                             - Table of choices (enums)
               Values                              - (optional) Table of values
-              Translations                        - (optional) Table of translations
 Outputs:			None
-Description:	Updates the Choices, Values and Translations tables.
+Description:	Updates the Choices, Values.
 ------------------------------------------------------------------------------------------------]]--
 function PairedList:UpdateData(Choices, Values)
   -- clear old info
   if Choices ~= nil then
-    for index, choice in ipairs(self.Choices) do
-      self.List[choice] = nil
-    end
+    self.List = {}
     self.Choices = ZO_ShallowTableCopy(Choices)
   end
 
