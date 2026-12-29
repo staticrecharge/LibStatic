@@ -102,9 +102,9 @@ Outputs:			choice                              - Choice found by value
 Description:	Returns the matching choice from the paired list.
 ------------------------------------------------------------------------------------------------]]--
 function PairedList:GetChoiceByValue(value)
-  for i, v in ipairs(self.List) do
+  for i, v in pairs(self.List) do
     if v == value then
-      return self.List[i]
+      return i
     end
   end
 end
@@ -181,14 +181,13 @@ function PairedList:Sort(sortType, sortKey)
     table.insert(Values, data.value)
   end
 
-  self.Choices = Choices
-  self.Values = Values
+  self:UpdateData(Choices, Values)
 end
 
 
 
 --[[------------------------------------------------------------------------------------------------
-PairedList:GetSelectedChoicesByValue(values)
+PairedList:GetSelectedChoicesByValues(values)
 Inputs:				values                              - Table of values to pick out
 Outputs:			choices                             - Table of selected choices to pick out
 Description:	Returns a table of selected choices by given list of values. Suitable for multi select dropdown menu usage.
